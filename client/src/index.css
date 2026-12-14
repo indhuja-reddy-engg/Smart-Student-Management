@@ -1,36 +1,49 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens for the Smart Student Management System.
- * Change a value here and every screen follows, because components use these names.
+ * Design tokens — "registrar's ledger" palette.
+ * Deep navy shell, muted teal for actions, warm paper for content.
+ * Change a value here and every screen follows.
  */
 @theme {
-  /* Brand: calm academic blue */
-  --color-brand-50: #eef3ff;
-  --color-brand-100: #dde7ff;
-  --color-brand-200: #c2d3ff;
-  --color-brand-300: #9bb6ff;
-  --color-brand-400: #7192fb;
-  --color-brand-500: #4d6ef2;
-  --color-brand-600: #3554d8;
-  --color-brand-700: #2a43ad;
-  --color-brand-800: #26398a;
-  --color-brand-900: #24336d;
+  /* Navy: navigation, headings, charts */
+  --color-navy-950: #06111d;
+  --color-navy-900: #0a1928;
+  --color-navy-800: #10243a;
+  --color-navy-700: #17304b;
+  --color-navy-600: #1f3d5e;
+  --color-navy-500: #2a5079;
+  --color-navy-300: #7d94ab;
+  --color-navy-200: #b9c8d8;
+  --color-navy-100: #dde5ee;
 
-  /* Neutral: text and surfaces */
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-canvas: #f6f7fb;
-  --color-surface: #ffffff;
+  /* Teal: the only action colour */
+  --color-brand-50: #eef5f2;
+  --color-brand-100: #d8e9e3;
+  --color-brand-200: #b4d3ca;
+  --color-brand-300: #86b6ac;
+  --color-brand-400: #5b968c;
+  --color-brand-500: #3f7a71;
+  --color-brand-600: #31655d;
+  --color-brand-700: #28524c;
+  --color-brand-800: #21423e;
+  --color-brand-900: #1c3734;
 
-  /* Spacing rhythm: 4 / 8 / 12 / 16 / 24 / 32 px */
-  --radius-card: 0.875rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 24px -16px rgb(15 23 42 / 0.18);
-  --shadow-float: 0 20px 45px -25px rgb(15 23 42 / 0.35);
+  /* Warm neutrals: no pure white anywhere */
+  --color-paper: #fbf9f4;
+  --color-canvas: #f1ece2;
+  --color-sand: #e7e0d2;
+  --color-ink: #10202f;
+  --color-muted: #5d6b78;
+  --color-line: #e0d9ca;
 
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial,
-    sans-serif;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(16 32 47 / 0.04), 0 12px 28px -22px rgb(16 32 47 / 0.35);
+  --shadow-float: 0 24px 50px -28px rgb(6 17 29 / 0.45);
+
+  --font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 @layer base {
@@ -54,9 +67,40 @@
     letter-spacing: -0.015em;
   }
 
-  /* One focus style for the whole app. */
+  /* Tabular numbers keep columns of figures aligned. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-navy-900);
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above figures and sections. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Thin rule with a teal start, used under section titles. */
+  .rule-accent {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-400) 0%,
+      var(--color-line) 45%,
+      transparent 100%
+    );
   }
 }

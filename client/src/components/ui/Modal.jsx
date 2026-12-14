@@ -50,7 +50,7 @@ export default function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
       <div
-        className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -62,7 +62,7 @@ export default function Modal({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          'relative w-full rounded-xl bg-white shadow-float outline-none',
+          'relative w-full rounded-xl bg-paper shadow-float outline-none',
           'max-h-[90vh] overflow-y-auto',
           sizes[size]
         )}
@@ -79,7 +79,7 @@ export default function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted hover:bg-navy-100/70 hover:text-ink"
           >
             <CloseIcon size={18} />
           </button>
@@ -88,7 +88,7 @@ export default function Modal({
         <div className="px-5 py-5">{children}</div>
 
         {footer && (
-          <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-line bg-slate-50/60 px-5 py-3">
+          <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-line bg-canvas/50 px-5 py-3">
             {footer}
           </footer>
         )}

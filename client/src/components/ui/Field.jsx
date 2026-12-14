@@ -16,7 +16,7 @@ export default function Field({
   return (
     <div className={cn('space-y-1.5', className)}>
       {label && (
-        <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+        <label htmlFor={htmlFor} className="block text-sm font-medium text-navy-800">
           {label}
           {required && <span className="ml-0.5 text-rose-600">*</span>}
         </label>
@@ -25,7 +25,7 @@ export default function Field({
       {children}
 
       {error ? (
-        <p className="text-xs font-medium text-rose-600">{error}</p>
+        <p className="text-xs font-medium text-rose-700">{error}</p>
       ) : (
         hint && <p className="text-xs text-muted">{hint}</p>
       )}

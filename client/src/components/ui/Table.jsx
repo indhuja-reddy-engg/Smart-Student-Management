@@ -23,7 +23,7 @@ export function Table({ className, children, ...props }) {
 
 export function THead({ className, children, ...props }) {
   return (
-    <thead className={cn('bg-slate-50/80', className)} {...props}>
+    <thead className={cn('bg-canvas/60', className)} {...props}>
       {children}
     </thead>
   );
@@ -31,7 +31,7 @@ export function THead({ className, children, ...props }) {
 
 export function TBody({ className, children, ...props }) {
   return (
-    <tbody className={cn('divide-y divide-line', className)} {...props}>
+    <tbody className={cn('divide-y divide-line/80', className)} {...props}>
       {children}
     </tbody>
   );
@@ -39,7 +39,7 @@ export function TBody({ className, children, ...props }) {
 
 export function Tr({ className, children, ...props }) {
   return (
-    <tr className={cn('transition-colors hover:bg-slate-50/70', className)} {...props}>
+    <tr className={cn('transition-colors hover:bg-canvas/45', className)} {...props}>
       {children}
     </tr>
   );
@@ -56,7 +56,7 @@ export function Th({ className, align = 'left', children, ...props }) {
     <th
       scope="col"
       className={cn(
-        'whitespace-nowrap border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500',
+        'whitespace-nowrap border-b border-line px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted',
         alignments[align],
         className
       )}
@@ -71,7 +71,7 @@ export function Td({ className, align = 'left', children, ...props }) {
   return (
     <td
       className={cn(
-        'whitespace-nowrap px-5 py-3.5 text-slate-700',
+        'whitespace-nowrap px-5 py-3.5 text-navy-800',
         alignments[align],
         className
       )}

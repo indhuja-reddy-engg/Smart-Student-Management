@@ -6,10 +6,10 @@ import { cn } from '../../lib/cn';
  */
 export const controlClasses = (hasError) =>
   cn(
-    'w-full rounded-lg border bg-white px-3 py-2 text-sm text-ink shadow-sm transition-colors',
-    'placeholder:text-slate-400',
+    'w-full rounded-lg border bg-paper px-3 py-2 text-sm text-ink shadow-sm transition-colors',
+    'placeholder:text-navy-300',
     'focus:outline-none focus:ring-2',
-    'disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500',
+    'disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted',
     hasError
       ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
       : 'border-line focus:border-brand-500 focus:ring-brand-500/20'

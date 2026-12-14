@@ -4,7 +4,7 @@ export default function EmptyState({ icon, title, description, action, className
   return (
     <div className={cn('flex flex-col items-center px-6 py-12 text-center', className)}>
       {icon && (
-        <span className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-500">
+        <span className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-navy-100 text-navy-600 ring-1 ring-inset ring-navy-700/10">
           {icon}
         </span>
       )}

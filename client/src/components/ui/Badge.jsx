@@ -1,21 +1,21 @@
 import { cn } from '../../lib/cn';
 
 const variants = {
-  neutral: 'bg-slate-100 text-slate-700 ring-slate-500/15',
-  brand: 'bg-brand-50 text-brand-700 ring-brand-500/20',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-500/20',
-  warning: 'bg-amber-50 text-amber-700 ring-amber-500/20',
-  danger: 'bg-rose-50 text-rose-700 ring-rose-500/20',
-  info: 'bg-sky-50 text-sky-700 ring-sky-500/20',
+  neutral: 'bg-sand/60 text-navy-700 ring-navy-700/10',
+  navy: 'bg-navy-100 text-navy-800 ring-navy-700/10',
+  brand: 'bg-brand-50 text-brand-800 ring-brand-700/20',
+  success: 'bg-emerald-50 text-emerald-800 ring-emerald-700/20',
+  warning: 'bg-amber-50 text-amber-800 ring-amber-700/20',
+  danger: 'bg-rose-50 text-rose-800 ring-rose-700/20',
 };
 
 const dots = {
-  neutral: 'bg-slate-500',
-  brand: 'bg-brand-500',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-rose-500',
-  info: 'bg-sky-500',
+  neutral: 'bg-navy-400',
+  navy: 'bg-navy-600',
+  brand: 'bg-brand-600',
+  success: 'bg-emerald-600',
+  warning: 'bg-amber-600',
+  danger: 'bg-rose-600',
 };
 
 const sizes = {
@@ -26,7 +26,7 @@ const sizes = {
 /**
  * Use one variant per meaning everywhere:
  * success = present / good, warning = at risk, danger = absent / failed,
- * info = neutral fact, brand = highlighted.
+ * brand = the current selection.
  */
 export default function Badge({
   variant = 'neutral',

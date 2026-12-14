@@ -7,7 +7,7 @@ import { cn } from '../../lib/cn';
 export function Card({ className, children, ...props }) {
   return (
     <section
-      className={cn('rounded-xl border border-line bg-white shadow-card', className)}
+      className={cn('min-w-0 rounded-card border border-line bg-paper shadow-card', className)}
       {...props}
     >
       {children}
@@ -32,7 +32,10 @@ export function CardHeader({ className, children, action, ...props }) {
 
 export function CardTitle({ className, children, ...props }) {
   return (
-    <h2 className={cn('text-base font-semibold text-ink', className)} {...props}>
+    <h2
+      className={cn('font-display text-lg font-semibold leading-tight text-navy-900', className)}
+      {...props}
+    >
       {children}
     </h2>
   );
@@ -58,7 +61,7 @@ export function CardFooter({ className, children, ...props }) {
   return (
     <footer
       className={cn(
-        'flex flex-wrap items-center justify-end gap-3 border-t border-line bg-slate-50/60 px-5 py-3',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-line bg-canvas/50 px-5 py-3',
         className
       )}
       {...props}
