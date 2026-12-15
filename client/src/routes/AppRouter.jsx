@@ -26,6 +26,13 @@ import AcademicHistoryPage from '../pages/AcademicHistoryPage';
 import LeaveApplicationPage from '../pages/LeaveApplicationPage';
 import AssistantPage from '../pages/AssistantPage';
 import PlannerPage from '../pages/PlannerPage';
+import FacultyMenteesPage from '../pages/FacultyMenteesPage';
+import MeetingRequestsPage from '../pages/MeetingRequestsPage';
+import MyMentorPage from '../pages/MyMentorPage';
+import SyllabusManagementPage from '../pages/SyllabusManagementPage';
+import TeachingProgressPage from '../pages/TeachingProgressPage';
+import MySyllabusPage from '../pages/MySyllabusPage';
+import TodaysTeachingPlanPage from '../pages/TodaysTeachingPlanPage';
 
 /** Blocks the app until a session exists. */
 function RequireAuth({ children }) {
@@ -135,6 +142,39 @@ export default function AppRouter() {
             </RequireRole>
           }
         />
+        {/* Syllabus and teaching progress: admin manages, faculty teaches */}
+        <Route
+          path="syllabus"
+          element={
+            <RequireRole roles={['admin']}>
+              <SyllabusManagementPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="teaching-progress"
+          element={
+            <RequireRole roles={['admin']}>
+              <TeachingProgressPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="my-syllabus"
+          element={
+            <RequireRole roles={['faculty']}>
+              <MySyllabusPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="teaching-plan"
+          element={
+            <RequireRole roles={['faculty']}>
+              <TodaysTeachingPlanPage />
+            </RequireRole>
+          }
+        />
         <Route
           path="reports"
           element={
@@ -238,6 +278,32 @@ export default function AppRouter() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>
+      <Route
+  path="faculty/mentees"
+  element={
+    <RequireRole roles={['faculty']}>
+      <FacultyMenteesPage />
+    </RequireRole>
+  }
+/>
+
+<Route
+  path="mentorship/requests"
+  element={
+    <RequireRole roles={['faculty', 'admin']}>
+      <MeetingRequestsPage />
+    </RequireRole>
+  }
+/>
+
+<Route
+  path="portal/mentor"
+  element={
+    <RequireRole roles={['student']}>
+      <MyMentorPage />
+    </RequireRole>
+  }
+/>
     </Routes>
   );
 }

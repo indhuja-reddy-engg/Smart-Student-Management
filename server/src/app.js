@@ -4,6 +4,7 @@ import { env } from './config/env.js';
 import apiRoutes from './routes/index.js';
 import notFound from './middleware/notFound.js';
 import errorHandler from './middleware/errorHandler.js';
+import mentorshipRoutes from './routes/mentorship.routes.js';
 
 /**
  * Builds the Express app. This file has no server.listen call, so it can
@@ -26,6 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // All API routes live under /api.
 app.use('/api', apiRoutes);
+app.use('/api/mentorship', mentorshipRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -64,6 +64,8 @@ export const navGroupsFor = (role) => {
         items: [
           { label: 'My students', to: '/students', icon: StudentsIcon },
           { label: 'Courses', to: '/courses', icon: BookIcon },
+          { label: 'My syllabus', to: '/my-syllabus', icon: BookIcon },
+          { label: "Today's teaching plan", to: '/teaching-plan', icon: CalendarIcon },
           { label: 'My timetable', to: '/faculty/timetable', icon: CalendarDaysIcon },
           { label: 'Attendance', to: '/attendance', icon: AttendanceIcon },
           { label: 'Assignments', to: '/assignments', icon: ClipboardIcon },
@@ -97,6 +99,8 @@ export const navGroupsFor = (role) => {
       items: [
         { label: 'Faculty', to: '/faculty', icon: UserIcon },
         { label: 'Assignments', to: '/assignments', icon: ClipboardIcon },
+        { label: 'Syllabus management', to: '/syllabus', icon: BookIcon },
+        { label: 'Teaching progress overview', to: '/teaching-progress', icon: TrendIcon },
       ],
     },
     {
@@ -119,6 +123,10 @@ export const pageTitles = {
   '/risk': 'Risk centre',
   '/faculty': 'Faculty',
   '/assignments': 'Assignments',
+  '/syllabus': 'Syllabus management',
+  '/teaching-progress': 'Teaching progress overview',
+  '/my-syllabus': 'My syllabus',
+  '/teaching-plan': "Today's teaching plan",
   '/reports': 'Reports',
   '/activity': 'Activity log',
   '/status': 'System status',
@@ -131,4 +139,7 @@ export const pageTitles = {
   '/portal/leave': 'Leave application',
   '/portal/assistant': 'AI assistant',
   '/portal/planner': 'Study planner',
+  '/faculty/mentees': 'My Mentees',
+'/mentorship/requests': 'Meeting Requests',
+'/portal/mentor': 'My Mentor',
 };
