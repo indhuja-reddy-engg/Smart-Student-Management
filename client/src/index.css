@@ -83,6 +83,27 @@
   }
 }
 
+/* Printer-friendly timetable: content only, no app chrome. */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
+
 @layer components {
   /* Small uppercase label used above figures and sections. */
   .eyebrow {

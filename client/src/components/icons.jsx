@@ -188,6 +188,29 @@ export const CalendarIcon = (props) => (
   </Icon>
 );
 
+export const CalendarDaysIcon = (props) => (
+  <Icon {...props}>
+    <rect x="3" y="4" width="18" height="17" rx="2" />
+    <path d="M8 2v4M16 2v4M3 10h18" />
+    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+  </Icon>
+);
+
+export const GraduationIcon = (props) => (
+  <Icon {...props}>
+    <path d="m2 8 10-4 10 4-10 4Z" />
+    <path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+    <path d="M22 8v5" />
+  </Icon>
+);
+
+export const FileTextIcon = (props) => (
+  <Icon {...props}>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+    <path d="M14 2v6h6M9 13h6M9 17h4" />
+  </Icon>
+);
+
 export const MailIcon = (props) => (
   <Icon {...props}>
     <rect x="2" y="4" width="20" height="16" rx="2" />
