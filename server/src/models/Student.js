@@ -12,7 +12,10 @@ const studentSchema = new mongoose.Schema(
     section: { type: String, trim: true },
     batch: { type: String, trim: true },
     advisor: { type: String, trim: true },
-    status: { type: String, enum: ['active', 'on leave', 'graduated'], default: 'active' },
+    mentor: {type: mongoose.Schema.Types.ObjectId,ref: 'Faculty',default: null,},
+    status: {
+  type: String,
+  enum: ['active', 'on leave', 'graduated', 'inactive'],default: 'active',},
     courses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Course' }],
     joinedOn: { type: Date, default: Date.now },
   },

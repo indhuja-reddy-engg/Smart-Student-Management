@@ -12,6 +12,12 @@ export const fetchStudent = (id) => api.get(`/students/${id}`).then(unwrap);
 export const createStudent = (payload) =>
   api.post('/students', payload).then(unwrap);
 
+export const updateStudent = (id, payload) =>
+  api.patch(`/students/${id}`, payload).then(unwrap);
+
+export const deactivateStudent = (id) =>
+  api.patch(`/students/${id}/deactivate`).then(unwrap);
+
 export const fetchCourses = () => api.get('/courses').then(unwrap);
 
 export const fetchAttendanceCourses = () =>

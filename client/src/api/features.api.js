@@ -79,3 +79,30 @@ export async function downloadReport(type) {
   link.remove();
   URL.revokeObjectURL(url);
 }
+/* Mentorship */
+export const fetchMyMentees = () =>
+  api.get('/mentorship/mentees').then(unwrap);
+
+export const fetchMyMentor = () =>
+  api.get('/mentorship/my-mentor').then(unwrap);
+
+export const addMenteeNote = (studentId, payload) =>
+  api.post(`/mentorship/mentees/${studentId}/notes`, payload).then(unwrap);
+
+export const resolveMenteeNote = (noteId) =>
+  api.patch(`/mentorship/notes/${noteId}/resolve`).then(unwrap);
+
+export const createMeetingRequest = (payload) =>
+  api.post('/mentorship/requests', payload).then(unwrap);
+
+export const fetchMyMeetingRequests = () =>
+  api.get('/mentorship/requests/mine').then(unwrap);
+
+export const fetchMeetingRequests = () =>
+  api.get('/mentorship/requests').then(unwrap);
+
+export const updateMeetingRequest = (requestId, payload) =>
+  api.patch(`/mentorship/requests/${requestId}`, payload).then(unwrap);
+
+export const assignStudentMentor = (studentId, mentorId) =>
+  api.patch(`/students/${studentId}/mentor`, { mentorId }).then(unwrap);

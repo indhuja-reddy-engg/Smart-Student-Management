@@ -26,8 +26,8 @@ export async function authenticate(req, res, next) {
   try {
     const payload = jwt.verify(token, env.jwtSecret);
     const user = await User.findById(payload.sub)
-      .populate('student', 'name rollNumber courses')
-      .lean();
+    .populate('student', 'name rollNumber courses mentor')
+    .lean();
 
     if (!user || user.status !== 'active') {
       return res.status(401).json({ success: false, message: 'This account is not active' });
