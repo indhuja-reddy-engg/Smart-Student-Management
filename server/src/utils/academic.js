@@ -5,6 +5,16 @@
 /** The campus timezone. Keeps day and week grouping on the local calendar. */
 export const ACADEMIC_TIMEZONE = 'Asia/Kolkata';
 
+/**
+ * The academic year that contains this date. The campus year starts in July.
+ * Format: "2026-27".
+ */
+export function currentAcademicYear(date = new Date()) {
+  const year = date.getFullYear();
+  const start = date.getMonth() >= 6 ? year : year - 1;
+  return `${start}-${String(start + 1).slice(-2)}`;
+}
+
 export const ATTENDANCE_THRESHOLD = 75;
 export const SCORE_THRESHOLD = 50;
 

@@ -12,6 +12,9 @@ import {
   UserIcon,
   WarningIcon,
   CalendarIcon,
+  CalendarDaysIcon,
+  GraduationIcon,
+  FileTextIcon,
 } from '../components/icons';
 
 /**
@@ -29,7 +32,15 @@ export const navGroupsFor = (role) => {
         label: 'Academic',
         items: [
           { label: 'My attendance', to: '/portal/attendance', icon: AttendanceIcon },
+          { label: 'My timetable', to: '/portal/timetable', icon: CalendarDaysIcon },
           { label: 'My assignments', to: '/portal/assignments', icon: ClipboardIcon },
+          { label: 'Academic history', to: '/portal/academic-history', icon: GraduationIcon },
+        ],
+      },
+      {
+        label: 'Student services',
+        items: [
+          { label: 'Leave application', to: '/portal/leave', icon: FileTextIcon },
         ],
       },
       {
@@ -53,6 +64,7 @@ export const navGroupsFor = (role) => {
         items: [
           { label: 'My students', to: '/students', icon: StudentsIcon },
           { label: 'Courses', to: '/courses', icon: BookIcon },
+          { label: 'My timetable', to: '/faculty/timetable', icon: CalendarDaysIcon },
           { label: 'Attendance', to: '/attendance', icon: AttendanceIcon },
           { label: 'Assignments', to: '/assignments', icon: ClipboardIcon },
           { label: 'Risk centre', to: '/risk', icon: WarningIcon },
@@ -112,7 +124,11 @@ export const pageTitles = {
   '/status': 'System status',
   '/portal': 'My portal',
   '/portal/attendance': 'My attendance',
+  '/portal/timetable': 'My timetable',
+  '/faculty/timetable': 'My timetable',
   '/portal/assignments': 'My assignments',
+  '/portal/academic-history': 'Academic history',
+  '/portal/leave': 'Leave application',
   '/portal/assistant': 'AI assistant',
   '/portal/planner': 'Study planner',
 };

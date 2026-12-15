@@ -19,8 +19,9 @@ app.use(
   })
 );
 
-// Parse JSON and form bodies.
-app.use(express.json({ limit: '1mb' }));
+// Parse JSON and form bodies. A leave attachment is sent as base64 JSON,
+// so the limit leaves room for a 2 MB file.
+app.use(express.json({ limit: '4mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // All API routes live under /api.

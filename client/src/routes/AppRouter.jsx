@@ -20,6 +20,10 @@ import FacultyHomePage from '../pages/FacultyHomePage';
 import StudentPortalPage from '../pages/StudentPortalPage';
 import MyAssignmentsPage from '../pages/MyAssignmentsPage';
 import MyAttendancePage from '../pages/MyAttendancePage';
+import MyTimetablePage from '../pages/MyTimetablePage';
+import FacultyTimetablePage from '../pages/FacultyTimetablePage';
+import AcademicHistoryPage from '../pages/AcademicHistoryPage';
+import LeaveApplicationPage from '../pages/LeaveApplicationPage';
 import AssistantPage from '../pages/AssistantPage';
 import PlannerPage from '../pages/PlannerPage';
 
@@ -156,12 +160,46 @@ export default function AppRouter() {
           }
         />
 
+        {/* Faculty routes */}
+        <Route
+          path="faculty/timetable"
+          element={
+            <RequireRole roles={['faculty']}>
+              <FacultyTimetablePage />
+            </RequireRole>
+          }
+        />
+
         {/* Student routes */}
         <Route
           path="portal"
           element={
             <RequireRole roles={['student']}>
               <StudentPortalPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="portal/timetable"
+          element={
+            <RequireRole roles={['student']}>
+              <MyTimetablePage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="portal/academic-history"
+          element={
+            <RequireRole roles={['student']}>
+              <AcademicHistoryPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="portal/leave"
+          element={
+            <RequireRole roles={['student']}>
+              <LeaveApplicationPage />
             </RequireRole>
           }
         />

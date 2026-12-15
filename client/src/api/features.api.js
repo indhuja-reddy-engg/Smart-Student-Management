@@ -10,7 +10,9 @@ export const saveStudyPreferences = (payload) =>
 
 /* Student and faculty home pages */
 export const fetchStudentSummary = () => api.get('/me/summary').then(unwrap);
+export const fetchMyTimetable = () => api.get('/me/timetable').then(unwrap);
 export const fetchFacultySummary = () => api.get('/me/faculty-summary').then(unwrap);
+export const fetchFacultyTimetable = () => api.get('/me/faculty-timetable').then(unwrap);
 
 /* Faculty management */
 export const fetchFaculty = () => api.get('/faculty').then(unwrap);
@@ -55,6 +57,15 @@ export const deletePlanSession = (id) =>
 /* AI assistant */
 export const askAssistant = (message) => api.post('/ai/chat', { message }).then(unwrap);
 
+/* Leave applications */
+export const fetchMyLeaveApplications = () => api.get('/me/leave').then(unwrap);
+export const submitLeaveApplication = (payload) => api.post('/me/leave', payload).then(unwrap);
+export const cancelLeaveApplication = (id) =>
+  api.patch(`/me/leave/${id}/cancel`).then(unwrap);
+
+/* Academic history */
+export const fetchMyAcademicHistory = () => api.get('/me/academic-history').then(unwrap);
+
 /* Notifications */
 export const fetchNotifications = () => api.get('/notifications').then(unwrap);
 export const markNotificationRead = (id) =>
@@ -66,6 +77,25 @@ export const fetchCalendarStatus = () => api.get('/calendar').then(unwrap);
 export const fetchCalendarAuthUrl = () => api.get('/calendar/auth-url').then(unwrap);
 export const syncCalendar = () => api.post('/calendar/sync').then(unwrap);
 export const disconnectCalendar = () => api.delete('/calendar').then(unwrap);
+
+/** Downloads any file through the authenticated Axios instance. */
+async function downloadFile(url, filename) {
+  const response = await api.get(url, { responseType: 'blob' });
+  const objectUrl = URL.createObjectURL(new Blob([response.data]));
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
+}
+
+export const downloadAcademicHistoryPdf = () =>
+  downloadFile('/me/academic-history/pdf', 'academic-history.pdf');
+
+export const downloadLeaveDocument = (id, filename) =>
+  downloadFile(`/me/leave/${id}/document`, filename || 'leave-document');
 
 /** Downloads a CSV report through the authenticated Axios instance. */
 export async function downloadReport(type) {

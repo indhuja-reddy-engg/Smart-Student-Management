@@ -1,5 +1,15 @@
 import mongoose from 'mongoose';
 
+const achievementSchema = new mongoose.Schema(
+  {
+    title: { type: String, trim: true },
+    category: { type: String, trim: true },
+    awardedOn: { type: Date },
+    description: { type: String, trim: true },
+  },
+  { _id: false }
+);
+
 const studentSchema = new mongoose.Schema(
   {
     rollNumber: { type: String, required: true, unique: true, trim: true, uppercase: true },
@@ -11,9 +21,11 @@ const studentSchema = new mongoose.Schema(
     semester: { type: Number, min: 1, max: 8 },
     section: { type: String, trim: true },
     batch: { type: String, trim: true },
+    academicYear: { type: String, trim: true },
     advisor: { type: String, trim: true },
     status: { type: String, enum: ['active', 'on leave', 'graduated'], default: 'active' },
     courses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Course' }],
+    achievements: [achievementSchema],
     joinedOn: { type: Date, default: Date.now },
   },
   { timestamps: true }
