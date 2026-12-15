@@ -1,0 +1,195 @@
+{
+  "model_name": "random_forest",
+  "classes": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "features": [
+    "attendance_pct",
+    "previous_cgpa",
+    "internal_marks_pct",
+    "assignment_submission_pct",
+    "subject_avg_pct",
+    "lowest_subject_pct",
+    "active_backlogs",
+    "sgpa_trend"
+  ],
+  "medians": {
+    "attendance_pct": 77.9,
+    "previous_cgpa": 6.84,
+    "internal_marks_pct": 61.8,
+    "assignment_submission_pct": 82.0,
+    "subject_avg_pct": 60.2,
+    "lowest_subject_pct": 51.45,
+    "active_backlogs": 0.0,
+    "sgpa_trend": 0.01
+  },
+  "trained_at": "2026-12-15T09:20:32.292999+00:00",
+  "dataset": {
+    "path": "data\\sample_student_risk_dataset.csv",
+    "rows": 1500,
+    "trained_on_sample": true,
+    "note": "Development sample dataset for testing only. Retrain on real historical records before production use."
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 1200
+  },
+  "evaluation": {
+    "accuracy": 0.8433,
+    "macro_precision": 0.8202,
+    "macro_recall": 0.8217,
+    "macro_f1": 0.82,
+    "per_class": {
+      "low": {
+        "precision": 0.9286,
+        "recall": 0.9091,
+        "f1": 0.9187,
+        "support": 143
+      },
+      "medium": {
+        "precision": 0.6538,
+        "recall": 0.7286,
+        "f1": 0.6892,
+        "support": 70
+      },
+      "high": {
+        "precision": 0.878,
+        "recall": 0.8276,
+        "f1": 0.8521,
+        "support": 87
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "matrix": [
+        [
+          130,
+          12,
+          1
+        ],
+        [
+          10,
+          51,
+          9
+        ],
+        [
+          0,
+          15,
+          72
+        ]
+      ]
+    },
+    "test_rows": 300
+  },
+  "models_compared": {
+    "random_forest": {
+      "accuracy": 0.8433,
+      "macro_precision": 0.8202,
+      "macro_recall": 0.8217,
+      "macro_f1": 0.82,
+      "per_class": {
+        "low": {
+          "precision": 0.9286,
+          "recall": 0.9091,
+          "f1": 0.9187,
+          "support": 143
+        },
+        "medium": {
+          "precision": 0.6538,
+          "recall": 0.7286,
+          "f1": 0.6892,
+          "support": 70
+        },
+        "high": {
+          "precision": 0.878,
+          "recall": 0.8276,
+          "f1": 0.8521,
+          "support": 87
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "matrix": [
+          [
+            130,
+            12,
+            1
+          ],
+          [
+            10,
+            51,
+            9
+          ],
+          [
+            0,
+            15,
+            72
+          ]
+        ]
+      },
+      "test_rows": 300
+    },
+    "logistic_regression": {
+      "accuracy": 0.8367,
+      "macro_precision": 0.8195,
+      "macro_recall": 0.8274,
+      "macro_f1": 0.8202,
+      "per_class": {
+        "low": {
+          "precision": 0.9389,
+          "recall": 0.8601,
+          "f1": 0.8978,
+          "support": 143
+        },
+        "medium": {
+          "precision": 0.6279,
+          "recall": 0.7714,
+          "f1": 0.6923,
+          "support": 70
+        },
+        "high": {
+          "precision": 0.8916,
+          "recall": 0.8506,
+          "f1": 0.8706,
+          "support": 87
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "matrix": [
+          [
+            123,
+            19,
+            1
+          ],
+          [
+            8,
+            54,
+            8
+          ],
+          [
+            0,
+            13,
+            74
+          ]
+        ]
+      },
+      "test_rows": 300
+    }
+  }
+}

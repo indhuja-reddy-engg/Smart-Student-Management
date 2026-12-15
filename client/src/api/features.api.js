@@ -21,6 +21,7 @@ export const createFaculty = (payload) => api.post('/faculty', payload).then(unw
 /* Academic risk */
 export const fetchRiskCentre = (params) => api.get('/risk', { params }).then(unwrap);
 export const fetchRiskStudent = (id) => api.get(`/risk/${id}`).then(unwrap);
+export const fetchRiskPrediction = (id) => api.get(`/risk/${id}/prediction`).then(unwrap);
 export const addIntervention = (id, payload) =>
   api.post(`/risk/${id}/interventions`, payload).then(unwrap);
 export const toggleIntervention = (id) =>

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   createIntervention,
   getRiskCentre,
+  getRiskPrediction,
   getRiskStudent,
   resolveIntervention,
 } from '../controllers/risk.controller.js';
@@ -13,6 +14,7 @@ router.use(authenticate, authorize('admin', 'faculty'));
 
 router.get('/', getRiskCentre);
 router.patch('/interventions/:id', resolveIntervention);
+router.get('/:studentId/prediction', getRiskPrediction);
 router.get('/:studentId', getRiskStudent);
 router.post('/:studentId/interventions', createIntervention);
 

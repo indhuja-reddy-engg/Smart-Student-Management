@@ -8,6 +8,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from '../components/ui/C
 import { Table, TBody, Td, Th, THead, Tr } from '../components/ui/Table';
 import LoadingState from '../components/feedback/LoadingState';
 import ErrorState from '../components/feedback/ErrorState';
+import AcademicRiskPrediction from '../components/risk/AcademicRiskPrediction';
 import Button from '../components/ui/Button';
 import Textarea from '../components/ui/Textarea';
 import useApi from '../hooks/useApi';
@@ -342,6 +343,8 @@ export default function StudentDetailPage() {
               </div>
             </Card>
           )}
+
+          {isStaff && <AcademicRiskPrediction studentId={id} />}
 
           {student.assignments.length > 0 && (
             <Card>

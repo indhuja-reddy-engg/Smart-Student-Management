@@ -5,7 +5,9 @@ import Assignment from '../models/Assignment.js';
 import Submission from '../models/Submission.js';
 import Course from '../models/Course.js';
 import Student from '../models/Student.js';
+import mongoose from 'mongoose';
 import { riskProfiles, filterByBand, RISK_RULES } from '../services/risk.service.js';
+import { buildRiskPrediction } from '../services/riskPrediction.service.js';
 import { percentage } from '../utils/academic.js';
 
 /** Course scope for the signed-in person. */
@@ -138,6 +140,70 @@ export async function getRiskStudent(req, res) {
       pendingAssignments: pendingIds.length,
     },
   });
+}
+
+/**
+ * GET /api/risk/:studentId/prediction
+ * Machine-learning risk prediction for one student, from their stored
+ * attendance, marks, assignments and academic history. Admin or a faculty
+ * member who teaches the student's course only.
+ */
+export async function getRiskPrediction(req, res) {
+  const { studentId } = req.params;
+
+  if (!mongoose.isValidObjectId(studentId)) {
+    return res.status(400).json({ success: false, message: 'Invalid student id' });
+  }
+
+  const student = await Student.findById(studentId).select('courses').lean();
+
+  if (!student) {
+    return res.status(404).json({ success: false, message: 'Student not found' });
+  }
+
+  if (req.user.role === 'faculty') {
+    const teaches = (student.courses || []).some((courseId) =>
+      (req.facultyCourseIds || []).some((id) => String(id) === String(courseId))
+    );
+
+    if (!teaches) {
+      return res
+        .status(403)
+        .json({ success: false, message: 'This student is not in your courses' });
+    }
+  }
+
+  try {
+    const data = await buildRiskPrediction(studentId);
+
+    if (!data) {
+      return res.status(404).json({ success: false, message: 'Student not found' });
+    }
+
+    res.json({ success: true, data });
+  } catch (error) {
+    console.error(`Risk prediction failed: ${error.message}`);
+
+    if (error.code === 'MODEL_UNAVAILABLE') {
+      return res.status(503).json({
+        success: false,
+        message:
+          'The risk prediction model is not available. Ask the administrator to train the model with: python ml/train_model.py',
+      });
+    }
+
+    if (error.code === 'MODEL_TIMEOUT') {
+      return res.status(504).json({
+        success: false,
+        message: 'The risk prediction model took too long to answer. Try again.',
+      });
+    }
+
+    return res.status(502).json({
+      success: false,
+      message: 'The risk prediction service could not complete this request. Try again later.',
+    });
+  }
 }
 
 /** POST /api/risk/:studentId/interventions - admin or faculty note. */
