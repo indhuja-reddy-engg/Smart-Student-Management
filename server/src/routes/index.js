@@ -17,6 +17,7 @@ import notificationRoutes from './notification.routes.js';
 import reportRoutes from './report.routes.js';
 import calendarRoutes from './calendar.routes.js';
 import syllabusRoutes from './syllabus.routes.js';
+import leaveRoutes from './leave.routes.js';
 import { getDashboard } from '../controllers/dashboard.controller.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 
@@ -44,6 +45,7 @@ router.use('/notifications', notificationRoutes);
 router.use('/reports', reportRoutes);
 router.use('/calendar', calendarRoutes);
 router.use('/syllabus', syllabusRoutes);
+router.use('/leave', leaveRoutes);
 router.use('/activity', activityRoutes);
 router.use('/status', statusRoutes);
 

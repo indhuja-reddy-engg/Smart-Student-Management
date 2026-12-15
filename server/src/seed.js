@@ -13,6 +13,12 @@ import Assignment from './models/Assignment.js';
 import Submission from './models/Submission.js';
 import Notification from './models/Notification.js';
 import Intervention from './models/Intervention.js';
+import Timetable from './models/Timetable.js';
+import AcademicRecord from './models/AcademicRecord.js';
+import LeaveApplication from './models/LeaveApplication.js';
+import { buildSampleTimetable } from './services/timetable.service.js';
+import { buildAcademicRecords } from './services/academicHistory.service.js';
+import { currentAcademicYear } from './utils/academic.js';
 
 /**
  * Fills the database with one semester of academic records.
@@ -33,6 +39,7 @@ function mulberry32(seed) {
 }
 
 const random = mulberry32(20261213);
+const ACADEMIC_YEAR = currentAcademicYear();
 
 const startOfDay = (value) => {
   const date = new Date(value);
@@ -121,6 +128,9 @@ async function seed() {
     Submission.deleteMany({}),
     Notification.deleteMany({}),
     Intervention.deleteMany({}),
+    Timetable.deleteMany({}),
+    AcademicRecord.deleteMany({}),
+    LeaveApplication.deleteMany({}),
   ]);
 
   const courses = await Course.insertMany(
@@ -156,15 +166,53 @@ async function seed() {
       semester: 5,
       section: index % 2 === 0 ? 'A' : 'B',
       batch: '2023–27',
+      academicYear: ACADEMIC_YEAR,
       advisor: pick(faculty),
       status: random() < 0.02 ? 'on leave' : 'active',
       courses: courses.map((course) => course._id),
+      achievements:
+        index === 0
+          ? [
+              {
+                title: 'Department merit list — Semester 4',
+                category: 'Academic',
+                awardedOn: new Date('2026-06-18'),
+                description: 'Placed in the top ten of the Computer Science merit list.',
+              },
+              {
+                title: 'Smart India Hackathon — finalist',
+                category: 'Competition',
+                awardedOn: new Date('2026-03-09'),
+                description: 'Team finalist in the national software edition.',
+              },
+              {
+                title: 'Class representative, Section A',
+                category: 'Leadership',
+                awardedOn: new Date('2025-08-01'),
+                description: 'Elected class representative for the academic year.',
+              },
+            ]
+          : [],
       joinedOn: new Date('2023-08-01'),
     });
   }
 
   const savedStudents = await Student.insertMany(students);
   console.log(`Created ${savedStudents.length} students`);
+
+  // One published weekly timetable per section, built from the seeded courses.
+  await Timetable.insertMany(
+    ['A', 'B'].map((section) =>
+      buildSampleTimetable({
+        courses,
+        department: 'Computer Science',
+        semester: 5,
+        section,
+        academicYear: ACADEMIC_YEAR,
+      })
+    )
+  );
+  console.log('Created 2 section timetables');
 
   const sessionDates = buildSessionDates();
   console.log(`Building attendance for ${sessionDates.length} sessions per course`);
@@ -230,6 +278,32 @@ async function seed() {
 
   await Mark.insertMany(markDocs);
   console.log(`Created ${markDocs.length} assessment marks`);
+
+  // Internal marks per student and course, used by the running semester sheet.
+  const marksByStudent = new Map();
+  markDocs.forEach((mark) => {
+    const key = String(mark.student);
+    if (!marksByStudent.has(key)) marksByStudent.set(key, new Map());
+    const perCourse = marksByStudent.get(key);
+    const courseKey = String(mark.course);
+    const row = perCourse.get(courseKey) || { score: 0, maxScore: 0 };
+    row.score += mark.score;
+    row.maxScore += mark.maxScore;
+    perCourse.set(courseKey, row);
+  });
+
+  const academicRecords = savedStudents.flatMap((student) =>
+    buildAcademicRecords({
+      student,
+      courses,
+      marksByCourse: marksByStudent.get(String(student._id)) || new Map(),
+      currentSemester: 5,
+      currentAcademicYear: ACADEMIC_YEAR,
+    })
+  );
+
+  await AcademicRecord.insertMany(academicRecords);
+  console.log(`Created ${academicRecords.length} semester academic records`);
 
   const today = startOfDay(new Date());
   const dayOffset = (days) => new Date(today.getTime() + days * 86400000);
@@ -560,6 +634,98 @@ async function seed() {
       link: '/assignments',
     },
   ].map((item) => ({ ...item, createdAt: now })));
+
+  // Sample leave history for the demo student. The open request is pending:
+  // nothing in the seed approves or rejects a request by itself.
+  const leaveStart = (offset) => startOfDay(dayOffset(offset));
+  const demoLeave = (index) => `LV-${String(new Date().getFullYear()).slice(-2)}-${String(1000 + index)}`;
+
+  await LeaveApplication.insertMany([
+    {
+      student: demoStudent._id,
+      applicationId: demoLeave(1),
+      leaveType: 'medical',
+      startDate: leaveStart(-21),
+      endDate: leaveStart(-19),
+      days: 3,
+      reason: 'Viral fever. The doctor advised three days of rest and a follow-up visit.',
+      status: 'approved',
+      reviewedByName: faculty[0],
+      reviewedAt: leaveStart(-21),
+      remarks: 'Medical certificate checked. Approved by the department office.',
+      isSample: true,
+      timeline: [
+        { action: 'submitted', by: 'student', byName: demoStudent.name, at: leaveStart(-22) },
+        {
+          action: 'approved',
+          by: 'reviewer',
+          byName: faculty[0],
+          at: leaveStart(-21),
+          note: 'Medical certificate checked.',
+        },
+      ],
+    },
+    {
+      student: demoStudent._id,
+      applicationId: demoLeave(2),
+      leaveType: 'personal',
+      startDate: leaveStart(-9),
+      endDate: leaveStart(-9),
+      days: 1,
+      reason: 'Family function at home. Requesting one day of personal leave.',
+      status: 'rejected',
+      reviewedByName: faculty[2],
+      reviewedAt: leaveStart(-10),
+      remarks: 'The date clashes with internal assessment II. Apply for a later date.',
+      isSample: true,
+      timeline: [
+        { action: 'submitted', by: 'student', byName: demoStudent.name, at: leaveStart(-11) },
+        {
+          action: 'rejected',
+          by: 'reviewer',
+          byName: faculty[2],
+          at: leaveStart(-10),
+          note: 'Clash with a scheduled assessment.',
+        },
+      ],
+    },
+    {
+      student: demoStudent._id,
+      applicationId: demoLeave(3),
+      leaveType: 'emergency',
+      startDate: leaveStart(-31),
+      endDate: leaveStart(-30),
+      days: 2,
+      reason: 'A family emergency needed travel out of town at short notice.',
+      status: 'cancelled',
+      isSample: true,
+      timeline: [
+        { action: 'submitted', by: 'student', byName: demoStudent.name, at: leaveStart(-32) },
+        {
+          action: 'cancelled',
+          by: 'student',
+          byName: demoStudent.name,
+          at: leaveStart(-31),
+          note: 'Cancelled by the student before review.',
+        },
+      ],
+    },
+    {
+      student: demoStudent._id,
+      applicationId: demoLeave(4),
+      leaveType: 'medical',
+      startDate: leaveStart(4),
+      endDate: leaveStart(5),
+      days: 2,
+      reason: 'Scheduled dental procedure. The hospital letter is attached with this request.',
+      status: 'pending',
+      isSample: true,
+      timeline: [
+        { action: 'submitted', by: 'student', byName: demoStudent.name, at: new Date() },
+      ],
+    },
+  ]);
+  console.log('Created 4 sample leave applications for the demo student');
 
   console.log(`\nDemo accounts (password in brackets):`);
   console.log('  Admin    admin@college.edu (Admin@123)');

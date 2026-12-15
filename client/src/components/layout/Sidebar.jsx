@@ -26,7 +26,7 @@ export default function Sidebar({ groups = [], open, onClose }) {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col bg-navy-950',
+          'fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col bg-navy-950 print:hidden',
           'transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full'
         )}
